@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFIWANETTOYAGE.COM | Nettoyage professionnel, industriel et spécialisé</title>
+<meta name="description" content="AFIWA Nettoyage : nettoyage professionnel, nettoyage industriel et nettoyage spécialisé en Île-de-France. Demandez votre devis gratuit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-900:#0B3B2A;
+    --green-700:#14694A;
+    --green-600:#1B8059;
+    --green-500:#3DBE82;
+    --green-300:#8FDDB8;
+    --green-50:#EEF6F1;
+    --white:#FFFFFF;
+    --line:#DCE6DF;
+    --text:#14241C;
+    --text-soft:#4A5C52;
+    --on-dark:#CFE3D8;
+    --radius:14px;
+    --font-display:'Playfair Display', serif;
+    --font-body:'Lora', serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth; scroll-padding-top:150px;}
+  body{margin:0; font-family:var(--font-body); color:var(--text); background:var(--white); -webkit-font-smoothing:antialiased;}
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  ul{margin:0; padding:0; list-style:none;}
+  h1,h2,h3,h4{font-family:var(--font-display); margin:0; line-height:1.15;}
+  p{margin:0;}
+  section{padding:72px 0;}
+  .container{width:100%; max-width:1180px; margin:0 auto; padding:0 24px;}
+  :focus-visible{outline:3px solid var(--green-500); outline-offset:2px;}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font-family:var(--font-body); font-weight:600; font-size:15px;
+    padding:14px 26px; border-radius:999px; border:1px solid transparent;
+    cursor:pointer; transition:transform .15s ease, background .2s ease, border-color .2s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--green-500); color:#08271B;}
+  .btn-primary:hover{background:var(--green-300);}
+  .btn:disabled{opacity:.7; cursor:default; transform:none;}
+
+  /* ===================== TOP BAR ===================== */
+  .top-bar{background:var(--green-900);}
+  .top-bar-inner{
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+    padding:9px 24px; flex-wrap:wrap;
+  }
+  .top-bar-item{
+    display:flex; align-items:center; gap:7px;
+    font-size:12.5px; color:var(--on-dark); white-space:nowrap;
+  }
+  .top-bar-item svg{width:14px; height:14px; color:var(--green-500); flex:none;}
+
+  /* ===================== HEADER ===================== */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--green-900);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .header-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 0; gap:14px;
+  }
+  .logo{
+    font-family:var(--font-display); font-weight:700; font-size:20px;
+    color:#ffffff;
+    display:flex; align-items:center; gap:10px;
+    min-width:0;
+  }
+  .logo span{overflow:hidden; text-overflow:ellipsis;}
+  .logo .accent-name{color:var(--green-500);}
+  .logo .mark{
+    width:38px; height:38px; border-radius:50%;
+    flex:none; object-fit:contain;
+  }
+  .header-actions{display:flex; align-items:center; gap:16px;}
+  .phone-link{font-size:14px; font-weight:600; color:#ffffff;}
+  .nav-toggle{display:none; background:none; border:none; color:#ffffff; font-size:22px; cursor:pointer;}
+
+  nav.service-nav{
+    display:flex; align-items:center; justify-content:center; gap:28px;
+    padding:14px 0; border-top:1px solid rgba(255,255,255,.1); flex-wrap:wrap;
+  }
+  nav.service-nav a{
+    font-size:13px; font-weight:600; letter-spacing:.04em; text-transform:uppercase;
+    color:var(--on-dark);
+  }
+  nav.service-nav a:hover{color:var(--green-500);}
+
+  /* ===================== HERO ===================== */
+  .hero{background:var(--white); overflow:hidden; padding:0;}
+  .hero-banner{
+    display:grid; grid-template-columns:minmax(320px,44%) 1fr; align-items:stretch;
+  }
+  .hero-copy{
+    display:flex; flex-direction:column; justify-content:center; gap:18px;
+    padding:48px 6vw;
+  }
+  .hero-heading{
+    font-size:clamp(30px,3.6vw,42px); line-height:1.18; color:var(--text);
+  }
+  .hero-heading .accent{color:var(--green-600); font-style:normal;}
+  .hero-sub{display:flex; flex-direction:column; gap:6px;}
+  .hero-sub p{font-size:15.5px; line-height:1.6; color:var(--text-soft);}
+  .hero-cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:6px;}
+  .btn-outline{background:transparent; color:var(--green-700); border-color:var(--green-700);}
+  .btn-outline:hover{background:var(--green-700); color:var(--white);}
+  .hero-photo{
+    position:relative; min-height:340px;
+    background:linear-gradient(135deg, var(--green-900), var(--green-600));
+  }
+  .hero-photo img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+
+  /* ===================== SERVICES ===================== */
+  .services{background:var(--white);}
+  .section-head{max-width:640px; margin-bottom:36px;}
+  .section-head h2{font-size:clamp(26px,3vw,34px); color:var(--green-900); margin-bottom:10px;}
+  .section-head p{font-size:15.5px; line-height:1.6; color:var(--text-soft);}
+
+  .services-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:20px; align-items:start;
+  }
+  .service-card{
+    background:var(--white); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .card-media{
+    aspect-ratio:16/9; position:relative;
+    background:linear-gradient(135deg, var(--green-700), var(--green-500));
+  }
+  .card-media img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+  .card-body{padding:24px 24px 8px;}
+  .service-card h3{font-size:21px; color:var(--green-700); margin-bottom:10px;}
+  .service-card .intro{font-size:14.5px; color:var(--text-soft); line-height:1.6; margin-bottom:18px;}
+
+  /* Bouton "Nos prestations" (accordéon) */
+  .acc-btn{
+    width:100%; display:flex; align-items:center; justify-content:space-between; gap:12px;
+    background:var(--green-50); color:var(--green-900);
+    border:none; border-top:1px solid var(--line);
+    padding:16px 24px; cursor:pointer;
+    font-family:var(--font-body); font-weight:700; font-size:15px; text-align:left;
+    transition:background .2s ease, color .2s ease;
+  }
+  .acc-btn:hover{background:#E1EFE6;}
+  .acc-btn[aria-expanded="true"]{background:var(--green-700); color:var(--white);}
+  .acc-btn .chev{
+    width:18px; height:18px; flex:none; transition:transform .3s ease;
+  }
+  .acc-btn[aria-expanded="true"] .chev{transform:rotate(180deg);}
+
+  .acc-panel{
+    display:grid; grid-template-rows:0fr; transition:grid-template-rows .35s ease;
+  }
+  .acc-panel.open{grid-template-rows:1fr;}
+  .acc-inner{overflow:hidden; min-height:0;}
+  .acc-content{padding:20px 24px 24px;}
+  .acc-content h4{
+    font-family:var(--font-body); font-weight:700; font-size:14.5px; color:var(--green-700);
+    margin:20px 0 8px; padding-bottom:6px; border-bottom:1px solid var(--line);
+  }
+  .acc-content h4:first-child{margin-top:0;}
+  .presta-list li{
+    position:relative; padding:6px 0 6px 20px; font-size:14px; line-height:1.5; color:var(--text);
+  }
+  .presta-list li::before{
+    content:""; position:absolute; left:2px; top:13px; width:7px; height:7px; border-radius:50%;
+    background:var(--green-500);
+  }
+  .presta-note{font-size:13.5px; color:var(--text-soft); margin-top:12px; font-style:italic;}
+
+  /* ===================== CONTACT ===================== */
+  .contact{background:var(--green-50); border-top:1px solid var(--line);}
+  .contact-grid{display:grid; grid-template-columns:.9fr 1.1fr; gap:48px;}
+  .contact-info{display:flex; flex-direction:column; gap:18px;}
+  .contact-info h2{font-size:clamp(26px,3vw,34px); color:var(--green-900);}
+  .contact-info .lead{font-size:15.5px; line-height:1.6; color:var(--text-soft);}
+  .info-block a.big{font-family:var(--font-display); font-size:22px; color:var(--green-700);}
+  form.quote-form{
+    background:var(--white); border:1px solid var(--line); border-radius:var(--radius);
+    padding:28px; display:grid; gap:14px;
+  }
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  label{font-size:13px; font-weight:600; margin-bottom:6px; display:block;}
+  input, textarea{
+    width:100%; padding:12px 14px; border-radius:9px; border:1px solid var(--line);
+    font-family:var(--font-body); font-size:14.5px; background:var(--white); color:var(--text);
+  }
+  input:focus, textarea:focus{outline:2px solid var(--green-700); outline-offset:1px; border-color:transparent;}
+  textarea{resize:vertical; min-height:90px;}
+
+  /* Champ piège anti-robots */
+  .hp-field{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;}
+
+  .consent-row{
+    display:flex; align-items:flex-start; gap:10px; font-size:12.5px;
+    font-weight:400; color:var(--text-soft); line-height:1.5; cursor:pointer;
+  }
+  .consent-row input{width:auto; margin-top:2px; flex:none; cursor:pointer;}
+  .consent-row a{color:var(--green-700); text-decoration:underline;}
+
+  .form-success{
+    display:none; background:#E3F3EA; border:1px solid var(--green-600);
+    color:var(--green-900); padding:12px 16px; border-radius:9px; font-size:14px;
+  }
+
+  /* ===================== FOOTER ===================== */
+  footer{background:var(--green-900); border-top:1px solid rgba(255,255,255,.08); padding:32px 0;}
+  .footer-row{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;}
+  .footer-row nav{display:flex; gap:20px; flex-wrap:wrap;}
+  .footer-row nav a{font-size:13px; color:var(--on-dark);}
+  .footer-row nav a:hover{color:var(--green-500);}
+  .footer-row .copyright{font-size:12.5px; color:var(--on-dark);}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .acc-panel, .acc-btn .chev, .btn{transition:none;}
+  }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width:980px){
+    .hero-banner{grid-template-columns:1fr;}
+    .hero-copy{padding:40px 24px;}
+    .hero-photo{min-height:260px;}
+    .services-grid{grid-template-columns:1fr; max-width:640px;}
+    .contact-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:720px){
+    html{scroll-padding-top:110px;}
+    .top-bar-inner{gap:14px 20px; padding:8px 16px;}
+    .top-bar-item{font-size:11.5px;}
+    nav.service-nav{
+      position:absolute; top:100%; left:0; right:0; background:var(--green-900);
+      flex-direction:column; align-items:flex-start; padding:16px 24px; gap:14px;
+      border-top:1px solid rgba(255,255,255,.1); display:none;
+    }
+    nav.service-nav.open{display:flex;}
+    .nav-toggle{display:block;}
+    .phone-link{display:none;}
+    .logo{font-size:15px;}
+    .logo .mark{width:30px; height:30px;}
+    .header-actions{gap:10px;}
+    .header-actions .btn-primary{padding:10px 16px; font-size:13px;}
+    .form-row{grid-template-columns:1fr;}
+    section{padding:48px 0;}
+  }
+</style>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script type="text/javascript">
+  (function(){
+    emailjs.init({ publicKey: "2MMtkaKHHrVsZVN0m" });
+  })();
+</script>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="container top-bar-inner">
+    <div class="top-bar-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+      <span>Entreprise de nettoyage en Île-de-France</span>
+    </div>
+    <div class="top-bar-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/></svg>
+      <span>Équipes qualifiées</span>
+    </div>
+    <div class="top-bar-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      <span>Intervention rapide 7j/7 et 24h/24</span>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="container header-row">
+    <a href="#" class="logo">
+      <img src="logo.png" alt="Logo AFIWA Nettoyage" class="mark">
+      <span>afiwa<span class="accent-name">nettoyage.com</span></span>
+    </a>
+    <div class="header-actions">
+      <a href="tel:+33746538830" class="phone-link">+33 07 46 53 88 30</a>
+      <a href="#contact" class="btn btn-primary">Devis gratuit</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="serviceNav">☰</button>
+    </div>
+  </div>
+  <nav class="service-nav" id="serviceNav">
+    <a href="#professionnel">Nettoyage professionnel</a>
+    <a href="#industriel">Nettoyage industriel</a>
+    <a href="#specialise">Nettoyage spécialisé</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-banner">
+    <div class="hero-copy">
+      <h1 class="hero-heading">Votre partenaire<br><span class="accent">nettoyage</span><br>en Île-de-France</h1>
+      <div class="hero-sub">
+        <p>Nettoyage professionnel, nettoyage industriel et nettoyage spécialisé : bureaux, usines, chantiers, cuisines professionnelles, remise en état après sinistre…</p>
+        <p>Des interventions soignées pour des locaux propres, sains et sécurisés.</p>
+      </div>
+      <div class="hero-cta">
+        <a href="#services" class="btn btn-primary">Découvrir nos services</a>
+        <a href="#contact" class="btn btn-outline">Demander un devis</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="hero-nettoyage.jpeg" alt="Équipe AFIWA Nettoyage en intervention" onerror="this.style.display='none'">
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-head">
+      <h2>Nos services de nettoyage</h2>
+      <p>Choisissez votre domaine d'intervention et cliquez sur « Nos prestations » pour afficher le détail.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <!-- 1. NETTOYAGE PROFESSIONNEL -->
+      <article class="service-card" id="professionnel">
+        <div class="card-media">
+          <img src="nettoyage-professionnel.jpeg" alt="Nettoyage professionnel de bureaux" onerror="this.style.display='none'">
+        </div>
+        <div class="card-body">
+          <h3>Nettoyage professionnel</h3>
+          <p class="intro">Entretien régulier de vos bureaux, commerces, immeubles et copropriétés.</p>
+        </div>
+        <button class="acc-btn" type="button" aria-expanded="false" aria-controls="panel-professionnel" id="btn-professionnel">
+          <span>Nos prestations</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="acc-panel" id="panel-professionnel" role="region" aria-labelledby="btn-professionnel">
+          <div class="acc-inner">
+            <div class="acc-content">
+              <ul class="presta-list">
+                <li>Nettoyage et entretien de bureaux, commerces, immeubles et copropriétés</li>
+                <li>Gestion et sorties de conteneurs à poubelles</li>
+                <li>Nettoyage des parkings, vitrines et surfaces vitrées</li>
+                <li>Shampouinage des moquettes et tapis</li>
+                <li>Décapage et traitement des sols</li>
+                <li>Lavage mécanisé des sols</li>
+                <li>Remplacement temporaire d'agents de propreté</li>
+              </ul>
+              <p class="presta-note">Et bien d'autres prestations sur demande.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. NETTOYAGE INDUSTRIEL -->
+      <article class="service-card" id="industriel">
+        <div class="card-media">
+          <img src="nettoyage-industriel.jpeg" alt="Nettoyage industriel d'un entrepôt" onerror="this.style.display='none'">
+        </div>
+        <div class="card-body">
+          <h3>Nettoyage industriel</h3>
+          <p class="intro">AFIWA intervient dans les environnements industriels, logistiques et sur les chantiers.</p>
+        </div>
+        <button class="acc-btn" type="button" aria-expanded="false" aria-controls="panel-industriel" id="btn-industriel">
+          <span>Nos prestations</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="acc-panel" id="panel-industriel" role="region" aria-labelledby="btn-industriel">
+          <div class="acc-inner">
+            <div class="acc-content">
+              <ul class="presta-list">
+                <li>Nettoyage des usines</li>
+                <li>Nettoyage des entrepôts</li>
+                <li>Nettoyage des plateformes logistiques</li>
+                <li>Nettoyage des hangars</li>
+                <li>Nettoyage des ateliers</li>
+                <li>Nettoyage des garages automobiles</li>
+                <li>Nettoyage des locaux techniques</li>
+                <li>Nettoyage des chaînes de production</li>
+                <li>Nettoyage extérieur des machines industrielles</li>
+                <li>Dégraissage des équipements industriels</li>
+                <li>Nettoyage des sols industriels</li>
+                <li>Nettoyage haute pression</li>
+                <li>Nettoyage des sites de production</li>
+                <li>Nettoyage de fin de chantier</li>
+                <li>Nettoyage en cours de chantier</li>
+                <li>Nettoyage avant livraison de chantier</li>
+                <li>Nettoyage après travaux de rénovation</li>
+                <li>Nettoyage des bases de vie de chantier</li>
+                <li>Ramassage et évacuation des gravats non dangereux</li>
+                <li>Enlèvement des déchets de chantier</li>
+                <li>Débarras des locaux professionnels</li>
+                <li>Débarras des caves et greniers</li>
+                <li>Débarras des entrepôts</li>
+                <li>Débarras des encombrants</li>
+                <li>Remise en état des locaux abandonnés</li>
+                <li>Remise en état après déménagement</li>
+                <li>Remise en état avant location</li>
+                <li>Nettoyage des fientes de pigeons</li>
+                <li>Nettoyage des combles souillés par les pigeons</li>
+                <li>Nettoyage des terrasses et cours</li>
+                <li>Nettoyage des façades</li>
+                <li>Nettoyage des bardages industriels</li>
+                <li>Nettoyage des quais de chargement</li>
+                <li>Nettoyage des parkings souterrains</li>
+                <li>Nettoyage des zones de stockage</li>
+                <li>Nettoyage des conteneurs et bennes</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. NETTOYAGE SPÉCIALISÉ -->
+      <article class="service-card" id="specialise">
+        <div class="card-media">
+          <img src="nettoyage-specialise.jpeg" alt="Nettoyage spécialisé et bionettoyage" onerror="this.style.display='none'">
+        </div>
+        <div class="card-body">
+          <h3>Nettoyage spécialisé</h3>
+          <p class="intro">AFIWA propose des interventions spécifiques nécessitant des techniques, des équipements et des protocoles de nettoyage adaptés.</p>
+        </div>
+        <button class="acc-btn" type="button" aria-expanded="false" aria-controls="panel-specialise" id="btn-specialise">
+          <span>Nos prestations</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="acc-panel" id="panel-specialise" role="region" aria-labelledby="btn-specialise">
+          <div class="acc-inner">
+            <div class="acc-content">
+
+              <h4>Hygiène et bionettoyage</h4>
+              <ul class="presta-list">
+                <li>Bionettoyage des locaux</li>
+                <li>Nettoyage écologique</li>
+                <li>Nettoyage à la vapeur</li>
+                <li>Nettoyage avec des produits écolabellisés</li>
+                <li>Nettoyage des établissements de santé</li>
+                <li>Nettoyage des maisons de retraite et EHPAD</li>
+                <li>Nettoyage des laboratoires</li>
+                <li>Nettoyage des zones sensibles</li>
+                <li>Désinfection des surfaces</li>
+                <li>Traitement des mauvaises odeurs</li>
+              </ul>
+
+              <h4>Nettoyage des cuisines professionnelles</h4>
+              <ul class="presta-list">
+                <li>Nettoyage des hottes aspirantes</li>
+                <li>Dégraissage des filtres de hottes</li>
+                <li>Nettoyage des conduits d'extraction</li>
+                <li>Nettoyage des caissons et moteurs d'extraction</li>
+                <li>Dégraissage des cuisines professionnelles</li>
+                <li>Nettoyage des équipements de cuisson</li>
+                <li>Nettoyage des fours professionnels</li>
+                <li>Nettoyage des chambres froides</li>
+                <li>Nettoyage des réserves alimentaires</li>
+                <li>Nettoyage des laboratoires alimentaires</li>
+              </ul>
+
+              <h4>Nettoyage après sinistre et situations difficiles</h4>
+              <ul class="presta-list">
+                <li>Nettoyage après incendie</li>
+                <li>Nettoyage après dégât des eaux</li>
+                <li>Nettoyage après inondation</li>
+                <li>Nettoyage après vandalisme</li>
+                <li>Nettoyage de logements insalubres</li>
+                <li>Nettoyage syndrome de Diogène</li>
+                <li>Nettoyage après décès</li>
+                <li>Nettoyage de logements très encombrés</li>
+                <li>Élimination des traces de suie</li>
+                <li>Nettoyage et traitement des moisissures superficielles</li>
+                <li>Enlèvement de graffitis et tags</li>
+                <li>Nettoyage après infestation de nuisibles</li>
+                <li>Assainissement des locaux souillés</li>
+              </ul>
+
+              <h4>Nettoyage extérieur et entretien du patrimoine</h4>
+              <ul class="presta-list">
+                <li>Nettoyage des monuments funéraires</li>
+                <li>Entretien des tombes et sépultures</li>
+                <li>Nettoyage des cimetières</li>
+                <li>Nettoyage des monuments publics</li>
+                <li>Nettoyage du mobilier urbain</li>
+                <li>Nettoyage des panneaux de signalisation</li>
+                <li>Nettoyage des abribus</li>
+                <li>Nettoyage des panneaux publicitaires</li>
+                <li>Nettoyage des panneaux solaires</li>
+                <li>Nettoyage des gouttières</li>
+                <li>Nettoyage et démoussage des toitures</li>
+                <li>Nettoyage des murs et clôtures</li>
+                <li>Nettoyage des pavés et allées</li>
+                <li>Nettoyage des terrasses en bois</li>
+                <li>Nettoyage des aires de jeux</li>
+                <li>Nettoyage des surfaces en hauteur</li>
+              </ul>
+
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-info">
+      <h2>Demandez votre devis gratuit</h2>
+      <p class="lead">Décrivez-nous votre besoin : nous vous recontactons rapidement.</p>
+      <div class="info-block">
+        <a class="big" href="tel:+33746538830">+33 07 46 53 88 30</a>
+      </div>
+      <div class="info-block">
+        <a href="mailto:contact@afiwanettoyage.com">contact@afiwanettoyage.com</a>
+      </div>
+    </div>
+
+    <form class="quote-form" id="quoteForm">
+      <div class="form-row">
+        <div>
+          <label for="name">Nom</label>
+          <input type="text" id="name" name="name" minlength="2" required>
+        </div>
+        <div>
+          <label for="phone">Téléphone</label>
+          <input type="tel" id="phone" name="phone" pattern="^(\+33|0)[1-9](\s?\d{2}){4}$" placeholder="06 00 00 00 00" title="Format attendu : 06 00 00 00 00 ou +33 6 00 00 00 00" required>
+        </div>
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="vous@exemple.fr" required>
+      </div>
+      <div>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" minlength="10" placeholder="Décrivez votre besoin (10 caractères minimum)" required></textarea>
+      </div>
+
+      <!-- Champ piège anti-robots (honeypot) -->
+      <div class="hp-field" aria-hidden="true">
+        <label for="website">Ne pas remplir ce champ</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <label class="consent-row">
+        <input type="checkbox" id="consent" name="consent" required>
+        <span>J'accepte que mes données (nom, téléphone, message) soient utilisées par AFIWA Nettoyage pour me recontacter au sujet de ma demande. Voir notre <a href="politique-confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a>.</span>
+      </label>
+
+      <button type="submit" class="btn btn-primary" style="justify-self:start;">Envoyer</button>
+      <div class="form-success" id="formSuccess" role="status">Votre demande a bien été envoyée.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-row">
+    <a href="#" class="logo">
+      <img src="logo.png" alt="Logo AFIWA Nettoyage" class="mark">
+      <span>afiwa<span class="accent-name">nettoyage.com</span></span>
+    </a>
+    <nav>
+      <a href="#professionnel">Nettoyage professionnel</a>
+      <a href="#industriel">Nettoyage industriel</a>
+      <a href="#specialise">Nettoyage spécialisé</a>
+      <a href="#contact">Contact</a>
+      <a href="politique-confidentialite.html">Politique de confidentialité</a>
+    </nav>
+    <span class="copyright">© 2026 AFIWANETTOYAGE.COM</span>
+  </div>
+</footer>
+
+<script>
+  // ---------- Menu mobile ----------
+  const navToggle = document.getElementById('navToggle');
+  const serviceNav = document.getElementById('serviceNav');
+  navToggle.addEventListener('click', () => {
+    const open = serviceNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open);
+  });
+  serviceNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    serviceNav.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // ---------- Accordéons "Nos prestations" (chacun s'ouvre et se replie indépendamment) ----------
+  function setAccordion(btn, open){
+    const panel = document.getElementById(btn.getAttribute('aria-controls'));
+    btn.setAttribute('aria-expanded', open);
+    panel.classList.toggle('open', open);
+  }
+  document.querySelectorAll('.acc-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      setAccordion(btn, btn.getAttribute('aria-expanded') !== 'true');
+    });
+  });
+
+  // Un clic sur le menu (ou un lien #professionnel / #industriel / #specialise) ouvre aussi la liste correspondante
+  function openFromHash(hash){
+    const id = (hash || '').replace('#','');
+    const btn = document.getElementById('btn-' + id);
+    if (btn) setAccordion(btn, true);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', () => openFromHash(a.getAttribute('href')));
+  });
+  openFromHash(location.hash);
+
+  // ---------- Formulaire de devis ----------
+  const form = document.getElementById('quoteForm');
+  const success = document.getElementById('formSuccess');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    // Si le champ piège est rempli, c'est un robot : on ignore silencieusement
+    const honeypot = document.getElementById('website');
+    if (honeypot && honeypot.value !== '') {
+      return;
+    }
+
+    const submitBtn = form.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Envoi en cours...';
+
+    emailjs.sendForm('service_dhbws6w', 'template_z2zszqi', form)
+      .then(function(){
+        success.style.display = 'block';
+        form.reset();
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Envoyer';
+      })
+      .catch(function(error){
+        alert("Une erreur est survenue lors de l'envoi. Merci de réessayer ou de nous appeler directement au 07 46 53 88 30.");
+        console.error('Erreur EmailJS :', error);
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Envoyer';
+      });
+  });
+</script>
+
+</body>
+</html>
